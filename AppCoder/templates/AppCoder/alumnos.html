@@ -1,8 +1,8 @@
-{% extends "padre.html" %}
+{% extends "AppCoder/padre.html" %}
 
 
 {% block contenido %}
-<h2>Listado de alumnos</h2>
+<h2 class="text-center mt-4">Listado de alumnos</h2>
 <div class="container">
     <div class="text-center my-4">
     <a class="btn btn-primary me-3" href="{% url 'buscar_alumno' %}">
@@ -33,6 +33,8 @@
             <td>{{ alumno.fecha_nacimiento }}</td>
             <td>{{ alumno.email }}</td>
             <td>{{ alumno.edad }}</td>
+            <td><a href="{% url 'eliminar_alumno' alumno.id %}" class="btn btn-danger">BORRAR</a></td>
+            <td><a href="{% url 'editar_alumno' alumno.id %}" class="btn btn-warning">EDITAR</a></td>
         </tr>
         {% endfor %}
     </table>

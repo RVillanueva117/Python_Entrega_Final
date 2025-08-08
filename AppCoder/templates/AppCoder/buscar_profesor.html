@@ -1,0 +1,15 @@
+{% extends "AppCoder/padre.html" %}
+
+{% block contenido %}
+<div class="container mt-4">
+    <h2>Buscar Profesor</h2>
+    <form method="post" action="{% url 'buscar_profesor' %}">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label for="apellido" class="form-label">Apellido del profesor:</label>
+            <input type="text" class="form-control" name="apellido" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Buscar</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "AppCoder/padre.html" %}
+
+{% block contenido %}
+<div class="container mt-4">
+  <h2>Buscar Curso</h2>
+  <form method="get" action="{% url 'resultado_busqueda' %}">
+    <div class="mb-3">
+      <label for="camada" class="form-label">Ingrese número de camada:</label>
+      <input type="text" class="form-control" id="camada" name="camada">
+    </div>
+    <button type="submit" class="btn btn-primary">Buscar</button>
+  </form>
+</div>
+{% endblock %}

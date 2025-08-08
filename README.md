@@ -1,15 +1,22 @@
 # AppCoder
 
-AppCoder es una aplicación web desarrollada con Django que permite gestionar **cursos**, **alumnos** y **profesores**, incluyendo funciones de búsqueda, alta y visualización de datos.
-Respecto al proyecto con el que se estuvo trabajando a lo largo de las clases, se generaron las clases de models.py "Alumno" y "Profesor" que se suman a la clase "Curso" generada en clase.
-En la App se cran formularios para la insersión de datos en los db de Alumnos y Profesores y las views.py, urls.py y templates necesarios para que la vista ofrezca una buena experiencia de navegación de acuerdo a los contenidos vistos en clase hasta ahora.
+AppCoder es una aplicación web desarrollada con Django que permite gestionar cursos, alumnos y profesores, incluyendo funciones de búsqueda, alta, modificación, eliminación y visualización de datos.
+En esta versión, además de la clase Curso creada inicialmente, se incorporaron las clases Alumno y Profesor en models.py.
+La aplicación cuenta con formularios personalizados para la inserción y edición de datos, así como con las correspondientes vistas (views.py), rutas (urls.py) y plantillas (templates) que ofrecen una experiencia de navegación mejorada.
+También se implementó un sistema de autenticación de usuarios que incluye registro, inicio y cierre de sesión, edición de perfil y control de acceso a las secciones, junto con una página de error 404 personalizada.
 
 ## 🚀 Funcionalidades
 
-- Listado de alumnos, profesores y cursos.
-- Formularios para registrar nuevos elementos.
-- Búsqueda por nombre o documento.
-- Estilo integrado con Bootstrap.
+- **Gestión de Cursos**: Alta, baja, modificación y listado.
+- **Gestión de Profesores y Alumnos**: Alta, baja, modificación y listado.
+- **Autenticación de usuarios**:
+  - Registro (Sign Up)
+  - Inicio de sesión (Login)
+  - Cierre de sesión (Logout)
+  - Edición de perfil
+- **Control de acceso**: Contenido visible según si el usuario está logueado o no.
+- **Manejo de errores personalizados**:
+  - Página 404 (no encontrado)
 
 ## 🛠️ Tecnologías utilizadas
 

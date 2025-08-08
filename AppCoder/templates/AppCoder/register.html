@@ -1,0 +1,29 @@
+{% extends "AppCoder/padre.html" %}
+
+{% load static %}
+
+{% block contenido %}
+
+    <h1>Nuevo Usuario</h1>
+
+    <form action="" method="POST" autocomplete="off">
+
+        {% csrf_token %}
+
+       
+
+        {{ form.as_p}}
+
+        <button type="submit">Registrate</button>
+
+       
+
+       
+
+       
+
+    </form>
+
+ 
+
+{% endblock %}

@@ -1,0 +1,55 @@
+
+
+{% extends "AppCoder/padre.html" %}
+
+{% block contenido %}
+<h2 class="text-center mt-4">Listado de profesores</h2>
+<div class="container my-4">
+    <div class="text-center mb-3">
+        <a class="btn btn-primary me-3" href="{% url 'buscar_profesor' %}">
+            <i class="bi bi-search"></i> Buscar profesor
+        </a>
+        <a class="btn btn-success" href="{% url 'alta_profesor' %}">
+            <i class="bi bi-person-plus"></i> Nuevo profesor
+        </a>
+    </div>
+
+   
+
+    <table class="table table-striped mt-3">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Apellido</th>
+                <th>Documento</th>
+                <th>Email</th>
+                <th style="min-width: 150px;">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for profesor in profesores %}
+            <tr>
+                <td>{{ profesor.id }}</td>
+                <td>{{ profesor.nombre }}</td>
+                <td>{{ profesor.apellido }}</td>
+                <td>{{ profesor.documento }}</td>
+                <td>{{ profesor.email }}</td>
+                <td style="min-width: 150px;">
+                    <a href="{% url 'eliminar_profesor' profesor.id %}" class="btn btn-danger">BORRAR</a>
+                    <td><a href="{% url 'editar_profesor' profesor.id %}" class="btn btn-warning">EDITAR</a></td>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="6">No se encontraron profesores.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="text-center">
+        <a href="{% url 'inicio' %}" class="btn btn-secondary mt-3">
+            <i class="bi bi-arrow-left-circle"></i> Volver al inicio
+        </a>
+    </div>
+</div>
+{% endblock %}

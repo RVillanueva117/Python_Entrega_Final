@@ -1,0 +1,22 @@
+{% extends "AppCoder/padre.html" %}
+
+{% block contenido %}
+<div class="container mt-4">
+    <h2>Resultado de la búsqueda de profesores</h2>
+
+    {% if profesores %}
+        <ul>
+            {% for profesor in profesores %}
+                <li>{{ profesor.nombre }} {{ profesor.apellido }} - {{ profesor.email }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <div class="alert alert-warning">
+            No se encontraron profesores con ese nombre.
+        </div>
+    {% endif %}
+
+    <a href="{% url 'buscar_profesor' %}" class="btn btn-primary">Volver a buscar</a>
+    <a href="{% url 'inicio' %}" class="btn btn-secondary">Volver al inicio</a>
+</div>
+{% endblock %}

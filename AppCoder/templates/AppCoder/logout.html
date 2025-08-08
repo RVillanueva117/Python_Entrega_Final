@@ -1,0 +1,13 @@
+{% extends "AppCoder/padre.html" %}
+{% load static %}
+
+{% block contenido %}
+<main>
+  <h1>Gracias, vuelva pronto</h1>
+
+  <form method="post" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-dark">Cerrar sesión</button>
+  </form>
+</main>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "AppCoder/padre.html" %}
+{% block contenido %}
+  <main class="container py-5">
+    <h1>404 — Página no encontrada</h1>
+    <p>La URL que solicitaste no existe.</p>
+    <a class="btn btn-primary" href="{% url 'inicio' %}">Volver al inicio</a>
+  </main>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "AppCoder/padre.html" %}
+
+{% block contenido %}
+
+    <h1>Bienvenido a CoderApp</h1>
+
+    {% if user.is_authenticated %}
+        <p>Hola, {{ user.username }} | 
+            <form action="{% url 'logout' %}" method="post" style="display:inline;">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-dark btn-sm">Log Out</button>
+</form>
+
+
+        </p>
+    {% else %}
+        <a href="{% url 'login' %}" class="btn btn-dark">Login</a>
+    {% endif %}
+
+    {% if mensaje %}
+        <p>{{ mensaje }}</p>
+    {% endif %}
+
+    <p>Desde aquí podés gestionar cursos, profesores y alumnos.</p>
+
+{% endblock %}
